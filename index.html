@@ -3,198 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel de Controle de Equipe de Campo - Surya Instal</title>
+  <title>Surya Instal - Plataforma de Gestão</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            surya: {
-              navy: '#0f172a',
-              blue: '#1e3a8a',
-              sky: '#0ea5e9',
-              amber: '#f59e0b',
-              orange: '#f97316'
-            }
-          },
-          boxShadow: {
-            soft: '0 18px 45px rgba(15, 23, 42, 0.12)'
-          }
-        }
-      }
-    };
+    tailwind.config = { theme: { extend: { colors: { surya: { red: '#d71920', graphite: '#3f4652', dark: '#151a23', line: '#e5e7eb' } }, boxShadow: { card: '0 8px 24px rgba(15,23,42,.08)' } } } };
   </script>
   <style>
-    html { scroll-behavior: smooth; }
     body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); }
-    .scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
-    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
-    .scrollbar-thin::-webkit-scrollbar-track { background: #f1f5f9; }
+    .thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
   </style>
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-800">
-  <div class="fixed inset-0 -z-10 overflow-hidden bg-[radial-gradient(circle_at_top_left,#1e3a8a_0,#0f172a_36%,#e2e8f0_36%,#f8fafc_100%)]"></div>
+<body class="bg-[#f4f5f7] text-slate-700">
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 flex w-14 flex-col items-center bg-surya-dark text-slate-300 shadow-xl transition-all md:w-16">
+    <button class="mt-3 flex h-10 w-10 items-center justify-center rounded-xl bg-surya-red text-white" data-module="team" title="Equipe Surya"><i data-lucide="home" class="h-5 w-5"></i></button>
+    <nav class="mt-4 flex flex-1 flex-col gap-2">
+      <button class="nav-btn rounded-xl p-3 text-white ring-1 ring-white/10" data-module="team" title="Equipe Surya"><i data-lucide="users"></i></button>
+      <button class="nav-btn rounded-xl p-3 hover:bg-white/10" data-module="reports" title="Relatórios Vistorias"><i data-lucide="file-bar-chart"></i></button>
+      <button class="nav-btn rounded-xl p-3 hover:bg-white/10" data-module="inspections" title="Vistorias"><i data-lucide="clipboard-check"></i></button>
+      <button class="nav-btn rounded-xl p-3 hover:bg-white/10" data-module="tasks" title="Tarefas"><i data-lucide="check-square"></i></button>
+    </nav>
+    <button class="mb-4 rounded-xl p-3 hover:bg-white/10" title="Configurações"><i data-lucide="settings"></i></button>
+  </aside>
 
-  <header class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-4 rounded-3xl bg-slate-950/85 p-6 text-white shadow-soft md:flex-row md:items-center md:justify-between">
-      <div>
-        <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-amber-400/15 px-3 py-1 text-sm font-semibold text-amber-300">
-          <i data-lucide="hard-hat" class="h-4 w-4"></i>
-          Surya Instal • Operações de Campo
-        </div>
-        <h1 class="text-2xl font-bold tracking-tight sm:text-4xl">Painel de Controle de Equipe de Campo</h1>
-        <p class="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">Gerencie eletricistas, encanadores e ajudantes rotativos com escala diária, apontamentos e alertas de ASO.</p>
+  <div class="min-h-screen pl-14 md:pl-16">
+    <header class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-surya-line bg-white px-4 shadow-sm">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2 font-black tracking-tight"><span class="rounded-md bg-surya-red px-2 py-1 text-white">S</span><span class="text-surya-red">SURYA</span><span class="text-surya-graphite">INSTAL</span></div>
+        <div class="hidden w-[420px] items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-400 lg:flex"><i data-lucide="search" class="h-4 w-4"></i><input id="globalSearch" class="w-full bg-transparent outline-none" placeholder="Pesquise uma funcionalidade, colaborador ou obra..." /></div>
       </div>
-      <div class="rounded-2xl border border-white/10 bg-white/10 p-4 text-sm text-slate-200">
-        <p class="font-semibold text-white" id="todayLabel"></p>
-        <p>Dados salvos automaticamente no navegador.</p>
-      </div>
-    </div>
-  </header>
+      <div class="flex items-center gap-3 text-slate-500"><i data-lucide="bell" class="h-5 w-5"></i><i data-lucide="circle-help" class="h-5 w-5"></i><div class="grid h-9 w-9 place-items-center rounded-full bg-slate-200 text-sm font-bold">LM</div></div>
+    </header>
 
-  <main class="mx-auto grid max-w-7xl gap-6 px-4 pb-10 sm:px-6 lg:px-8">
-    <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4" id="summaryCards"></section>
+    <main class="p-4 lg:p-6">
+      <section class="mb-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+        <p class="text-sm text-slate-500">Olá, Lívia Martins Teixeira – EOB!</p>
+        <div class="mt-1 flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
+          <div><h1 id="moduleTitle" class="text-2xl font-bold text-slate-900">Surya Instal - Plataforma de Gestão</h1><p id="moduleSubtitle" class="text-sm text-slate-500">Gestão operacional de equipes técnicas e rotativas de campo.</p></div>
+          <button id="openEmployeeModal" class="hidden rounded-lg bg-surya-red px-4 py-2 text-sm font-bold text-white shadow hover:bg-red-700"><i data-lucide="plus" class="mr-2 inline h-4 w-4"></i>Novo colaborador</button>
+        </div>
+      </section>
 
-    <section class="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-      <article class="glass rounded-3xl border border-white/70 p-5 shadow-soft">
-        <div class="mb-5 flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl font-bold text-slate-900">Gestão de Equipe</h2>
-            <p class="text-sm text-slate-500">Cadastro, contatos e validade do ASO.</p>
-          </div>
-          <i data-lucide="users" class="h-7 w-7 text-surya-blue"></i>
+      <section id="teamModule" class="module space-y-5">
+        <div class="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-card">
+          <button class="team-tab rounded-xl bg-surya-red px-4 py-2 text-sm font-bold text-white" data-tab="collab">Controle de Colaborador</button>
+          <button class="team-tab rounded-xl px-4 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100" data-tab="agenda">Agenda Surya</button>
+          <button class="team-tab rounded-xl px-4 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100" data-tab="payroll">Folha Surya</button>
         </div>
-        <form id="employeeForm" class="grid gap-3 sm:grid-cols-2">
-          <input id="employeeName" required placeholder="Nome" class="rounded-xl border border-slate-200 px-3 py-2 outline-none focus:border-surya-sky" />
-          <select id="employeeRole" class="rounded-xl border border-slate-200 px-3 py-2 outline-none focus:border-surya-sky">
-            <option>Eletricista</option><option>Encanador</option><option>Ajudante</option>
-          </select>
-          <input id="employeePhone" required placeholder="Telefone" class="rounded-xl border border-slate-200 px-3 py-2 outline-none focus:border-surya-sky" />
-          <input id="employeeAso" required type="date" class="rounded-xl border border-slate-200 px-3 py-2 outline-none focus:border-surya-sky" />
-          <button class="sm:col-span-2 rounded-xl bg-surya-blue px-4 py-2.5 font-semibold text-white shadow hover:bg-blue-800" type="submit">Adicionar colaborador</button>
-        </form>
-        <div id="employeeList" class="mt-5 grid gap-3"></div>
-      </article>
 
-      <article class="glass rounded-3xl border border-white/70 p-5 shadow-soft">
-        <div class="mb-5 flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl font-bold text-slate-900">Escala Diária de Alocação</h2>
-            <p class="text-sm text-slate-500">Controle rápido de onde cada colaborador está.</p>
-          </div>
-          <i data-lucide="calendar-days" class="h-7 w-7 text-surya-orange"></i>
+        <div id="collabTab" class="team-panel space-y-5">
+          <div id="asoCards" class="grid gap-4 md:grid-cols-3"></div>
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card"><div class="border-b p-4"><h2 class="font-bold text-slate-900">Controle de Colaborador (ASO / NRs / Documentação)</h2></div><div class="overflow-x-auto thin-scroll"><table class="w-full min-w-[760px] text-left text-sm"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="p-3">Nome</th><th class="p-3">Função</th><th class="p-3">Telefone</th><th class="p-3">Validade ASO</th><th class="p-3">Status</th></tr></thead><tbody id="employeeRows"></tbody></table></div></div>
         </div>
-        <form id="allocationForm" class="grid gap-3 lg:grid-cols-5">
-          <input id="allocDate" required type="date" class="rounded-xl border border-slate-200 px-3 py-2 outline-none focus:border-surya-sky" />
-          <select id="allocEmployee" class="rounded-xl border border-slate-200 px-3 py-2 outline-none focus:border-surya-sky"></select>
-          <input id="allocSite" required placeholder="Obra/Local" class="rounded-xl border border-slate-200 px-3 py-2 outline-none focus:border-surya-sky" />
-          <input id="allocTask" required placeholder="Frente/Tarefa" class="rounded-xl border border-slate-200 px-3 py-2 outline-none focus:border-surya-sky" />
-          <button class="rounded-xl bg-surya-orange px-4 py-2.5 font-semibold text-white shadow hover:bg-orange-600" type="submit">Alocar</button>
-        </form>
-        <div class="mt-4 grid gap-3 md:grid-cols-3">
-          <input id="filterDate" type="date" class="rounded-xl border border-slate-200 px-3 py-2" />
-          <input id="filterSite" placeholder="Filtrar por obra" class="rounded-xl border border-slate-200 px-3 py-2" />
-          <select id="filterEmployee" class="rounded-xl border border-slate-200 px-3 py-2"><option value="">Todos colaboradores</option></select>
-        </div>
-        <div class="scrollbar-thin mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-          <table class="min-w-[850px] w-full text-left text-sm">
-            <thead class="bg-slate-900 text-white"><tr><th class="p-3">Data</th><th class="p-3">Colaborador</th><th class="p-3">Obra/Local</th><th class="p-3">Tarefa</th><th class="p-3">Status</th><th class="p-3">Ação</th></tr></thead>
-            <tbody id="allocationTable"></tbody>
-          </table>
-        </div>
-      </article>
-    </section>
 
-    <section class="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-      <article class="glass rounded-3xl border border-white/70 p-5 shadow-soft">
-        <div class="mb-5 flex items-center justify-between"><div><h2 class="text-xl font-bold text-slate-900">Check-in / Check-out</h2><p class="text-sm text-slate-500">Simulação de apontamento via celular.</p></div><i data-lucide="map-pin-check" class="h-7 w-7 text-emerald-600"></i></div>
-        <form id="checkForm" class="grid gap-3">
-          <div class="grid gap-3 sm:grid-cols-2"><select id="checkEmployee" class="rounded-xl border border-slate-200 px-3 py-2"></select><input id="checkSite" required placeholder="Obra/Local" class="rounded-xl border border-slate-200 px-3 py-2" /></div>
-          <select id="checkType" class="rounded-xl border border-slate-200 px-3 py-2"><option>Check-in</option><option>Check-out</option></select>
-          <textarea id="checkDescription" required rows="3" placeholder="Descrição do serviço realizado / pendente" class="rounded-xl border border-slate-200 px-3 py-2"></textarea>
-          <textarea id="checkBlocker" rows="2" placeholder="Impedimentos (opcional): falta de material, frente não liberada..." class="rounded-xl border border-slate-200 px-3 py-2"></textarea>
-          <button class="rounded-xl bg-emerald-600 px-4 py-2.5 font-semibold text-white shadow hover:bg-emerald-700" type="submit">Registrar apontamento</button>
-        </form>
-      </article>
-      <article class="glass rounded-3xl border border-white/70 p-5 shadow-soft">
-        <div class="mb-5 flex items-center justify-between"><div><h2 class="text-xl font-bold text-slate-900">Histórico de Apontamentos</h2><p class="text-sm text-slate-500">Registros com horário automático.</p></div><i data-lucide="clipboard-list" class="h-7 w-7 text-surya-blue"></i></div>
-        <div id="checkHistory" class="max-h-[460px] space-y-3 overflow-y-auto pr-2 scrollbar-thin"></div>
-      </article>
-    </section>
-  </main>
+        <div id="agendaTab" class="team-panel hidden space-y-5">
+          <form id="allocationForm" class="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card lg:grid-cols-5"><input id="allocDate" type="date" required class="rounded-lg border p-2"><select id="allocEmployee" class="rounded-lg border p-2"></select><input id="allocSite" required placeholder="Obra/Local" class="rounded-lg border p-2"><input id="allocTask" required placeholder="Frente de Serviço / Tarefa" class="rounded-lg border p-2"><button class="rounded-lg bg-surya-graphite px-4 py-2 font-bold text-white">Adicionar</button></form>
+          <div class="grid gap-3 md:grid-cols-2"><input id="filterDate" type="date" class="rounded-lg border bg-white p-2 shadow-sm"><input id="filterSite" placeholder="Filtrar por obra/local" class="rounded-lg border bg-white p-2 shadow-sm"></div>
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card"><div class="overflow-x-auto thin-scroll"><table class="w-full min-w-[880px] text-left text-sm"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="p-3">Data</th><th class="p-3">Colaborador</th><th class="p-3">Obra/Local</th><th class="p-3">Frente/Tarefa Prevista</th><th class="p-3">Status</th></tr></thead><tbody id="allocationRows"></tbody></table></div></div>
+        </div>
+
+        <div id="payrollTab" class="team-panel hidden grid gap-5 xl:grid-cols-[.8fr_1.2fr]">
+          <form id="pointForm" class="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card"><h2 class="font-bold text-slate-900">Apontamento Diário, Ponto e Horas Extras</h2><select id="pointEmployee" class="w-full rounded-lg border p-2"></select><input id="pointSite" required placeholder="Obra/Local" class="w-full rounded-lg border p-2"><div class="grid grid-cols-2 gap-3"><select id="pointType" class="rounded-lg border p-2"><option>Check-in</option><option>Check-out</option></select><input id="pointOvertime" type="number" min="0" step="0.5" value="0" class="rounded-lg border p-2" title="Horas extras"></div><textarea id="pointNotes" required rows="3" placeholder="Serviço realizado, pendências e impedimentos" class="w-full rounded-lg border p-2"></textarea><button class="w-full rounded-lg bg-surya-red py-2 font-bold text-white">Registrar</button></form>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-card"><h2 class="mb-3 font-bold text-slate-900">Histórico de apontamentos</h2><div id="pointHistory" class="max-h-[420px] space-y-3 overflow-auto thin-scroll"></div></div>
+        </div>
+      </section>
+
+      <section id="reportsModule" class="module hidden grid gap-4 md:grid-cols-3"></section>
+      <section id="inspectionsModule" class="module hidden grid gap-4 lg:grid-cols-2"></section>
+      <section id="tasksModule" class="module hidden grid gap-4 md:grid-cols-4"></section>
+    </main>
+  </div>
+
+  <div id="employeeModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/50 p-4">
+    <form id="employeeForm" class="w-full max-w-lg rounded-2xl bg-white p-5 shadow-2xl"><div class="mb-4 flex items-center justify-between"><h2 class="text-lg font-bold text-slate-900">Novo colaborador</h2><button type="button" id="closeEmployeeModal" class="rounded-lg p-2 hover:bg-slate-100"><i data-lucide="x"></i></button></div><div class="grid gap-3 sm:grid-cols-2"><input id="employeeName" required placeholder="Nome" class="rounded-lg border p-2"><select id="employeeRole" class="rounded-lg border p-2"><option>Eletricista</option><option>Encanador</option><option>Ajudante</option></select><input id="employeePhone" required placeholder="Telefone" class="rounded-lg border p-2"><input id="employeeAso" required type="date" class="rounded-lg border p-2"></div><button class="mt-4 w-full rounded-lg bg-surya-red py-2 font-bold text-white">Salvar colaborador</button></form>
+  </div>
 
   <script>
-    const today = new Date().toISOString().slice(0, 10);
-    const storeKey = 'suryaFieldDashboardV1';
-    const statuses = ['Pendente', 'Em Andamento', 'Concluído', 'Impedimento'];
-    const initialData = {
-      employees: [
-        { id: crypto.randomUUID(), name: 'Carlos Menezes', role: 'Eletricista', phone: '(11) 98888-1200', aso: addDays(18) },
-        { id: crypto.randomUUID(), name: 'Marina Rocha', role: 'Encanador', phone: '(11) 97777-3400', aso: addDays(95) },
-        { id: crypto.randomUUID(), name: 'João Batista', role: 'Ajudante', phone: '(11) 96666-5600', aso: addDays(-4) },
-        { id: crypto.randomUUID(), name: 'Rafael Lima', role: 'Eletricista', phone: '(11) 95555-7800', aso: addDays(42) }
-      ],
-      allocations: [],
-      checkins: [],
-      overtimeHours: 12.5
-    };
-    initialData.allocations = [
-      { id: crypto.randomUUID(), date: today, employeeId: initialData.employees[0].id, site: 'Obra Aurora - Torre A', task: 'Infra elétrica do 8º pavimento', status: 'Em Andamento' },
-      { id: crypto.randomUUID(), date: today, employeeId: initialData.employees[1].id, site: 'Hospital Norte', task: 'Revisão de prumadas hidráulicas', status: 'Pendente' },
-      { id: crypto.randomUUID(), date: today, employeeId: initialData.employees[2].id, site: 'Centro Logístico Sigma', task: 'Apoio em passagem de cabos', status: 'Impedimento' }
-    ];
-    let data = JSON.parse(localStorage.getItem(storeKey)) || initialData;
-
-    function addDays(days) { const d = new Date(); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); }
-    function save() { localStorage.setItem(storeKey, JSON.stringify(data)); render(); }
-    function getEmployeeName(id) { return data.employees.find(e => e.id === id)?.name || 'Não encontrado'; }
-    function asoInfo(date) {
-      const diff = Math.ceil((new Date(date) - new Date(today)) / 86400000);
-      if (diff < 0) return { text: `Vencido há ${Math.abs(diff)} dia(s)`, tone: 'bg-red-100 text-red-700 border-red-200' };
-      if (diff <= 30) return { text: `A vencer em ${diff} dia(s)`, tone: 'bg-amber-100 text-amber-800 border-amber-200' };
-      return { text: `Válido até ${formatDate(date)}`, tone: 'bg-emerald-100 text-emerald-700 border-emerald-200' };
-    }
-    function formatDate(date) { return new Date(date + 'T00:00:00').toLocaleDateString('pt-BR'); }
-    function fillSelect(select, includeAll = false) {
-      select.innerHTML = includeAll ? '<option value="">Todos colaboradores</option>' : '';
-      data.employees.forEach(e => select.insertAdjacentHTML('beforeend', `<option value="${e.id}">${e.name} • ${e.role}</option>`));
-    }
-    function badge(text) {
-      const tones = { Pendente: 'bg-slate-100 text-slate-700', 'Em Andamento': 'bg-blue-100 text-blue-700', 'Concluído': 'bg-emerald-100 text-emerald-700', Impedimento: 'bg-red-100 text-red-700' };
-      return `<span class="rounded-full px-2.5 py-1 text-xs font-bold ${tones[text]}">${text}</span>`;
-    }
-    function renderSummary() {
-      const todayAlloc = data.allocations.filter(a => a.date === today);
-      const activeSites = new Set(todayAlloc.map(a => a.site)).size;
-      const asoAlerts = data.employees.filter(e => asoInfo(e.aso).tone.includes('red') || asoInfo(e.aso).tone.includes('amber')).length;
-      const cards = [
-        ['users', 'Técnicos em Campo Hoje', new Set(todayAlloc.map(a => a.employeeId)).size, 'bg-blue-600'],
-        ['building-2', 'Obras Ativas Hoje', activeSites, 'bg-slate-800'],
-        ['triangle-alert', 'Alertas de ASO', asoAlerts, 'bg-amber-500'],
-        ['clock-3', 'Horas Extras no Mês', `${data.overtimeHours}h`, 'bg-orange-600']
-      ];
-      summaryCards.innerHTML = cards.map(([icon, label, value, color]) => `<div class="rounded-3xl bg-white p-5 shadow-soft"><div class="flex items-center justify-between"><div><p class="text-sm font-semibold text-slate-500">${label}</p><p class="mt-2 text-3xl font-black text-slate-900">${value}</p></div><span class="rounded-2xl ${color} p-3 text-white"><i data-lucide="${icon}" class="h-6 w-6"></i></span></div></div>`).join('');
-    }
-    function renderEmployees() {
-      employeeList.innerHTML = data.employees.map(e => { const aso = asoInfo(e.aso); return `<div class="rounded-2xl border border-slate-200 bg-white p-4"><div class="flex flex-wrap items-start justify-between gap-3"><div><p class="font-bold text-slate-900">${e.name}</p><p class="text-sm text-slate-500">${e.role} • ${e.phone}</p></div><span class="rounded-full border px-3 py-1 text-xs font-bold ${aso.tone}">${aso.text}</span></div></div>`; }).join('');
-    }
-    function renderAllocations() {
-      const fd = filterDate.value, fs = filterSite.value.toLowerCase(), fe = filterEmployee.value;
-      allocationTable.innerHTML = data.allocations.filter(a => (!fd || a.date === fd) && (!fs || a.site.toLowerCase().includes(fs)) && (!fe || a.employeeId === fe)).map(a => `<tr class="border-t border-slate-100"><td class="p-3">${formatDate(a.date)}</td><td class="p-3 font-semibold">${getEmployeeName(a.employeeId)}</td><td class="p-3">${a.site}</td><td class="p-3">${a.task}</td><td class="p-3">${badge(a.status)}</td><td class="p-3"><button onclick="nextStatus('${a.id}')" class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-surya-blue">Alterar status</button></td></tr>`).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-500">Nenhuma alocação encontrada.</td></tr>';
-    }
-    function renderHistory() {
-      checkHistory.innerHTML = data.checkins.slice().reverse().map(c => `<div class="rounded-2xl border border-slate-200 bg-white p-4"><div class="mb-2 flex flex-wrap items-center justify-between gap-2"><p class="font-bold text-slate-900">${getEmployeeName(c.employeeId)} • ${c.type}</p><span class="text-xs font-semibold text-slate-500">${new Date(c.time).toLocaleString('pt-BR')}</span></div><p class="text-sm text-slate-600"><b>Obra:</b> ${c.site}</p><p class="text-sm text-slate-600"><b>Serviço:</b> ${c.description}</p>${c.blocker ? `<p class="mt-2 rounded-xl bg-red-50 p-2 text-sm text-red-700"><b>Impedimento:</b> ${c.blocker}</p>` : ''}</div>`).join('') || '<p class="rounded-2xl bg-white p-6 text-center text-slate-500">Nenhum apontamento registrado.</p>';
-    }
-    function render() { todayLabel.textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }); [allocEmployee, checkEmployee].forEach(s => fillSelect(s)); fillSelect(filterEmployee, true); renderSummary(); renderEmployees(); renderAllocations(); renderHistory(); lucide.createIcons(); }
-    window.nextStatus = id => { const a = data.allocations.find(item => item.id === id); a.status = statuses[(statuses.indexOf(a.status) + 1) % statuses.length]; save(); };
-    employeeForm.onsubmit = e => { e.preventDefault(); data.employees.push({ id: crypto.randomUUID(), name: document.getElementById('employeeName').value.trim(), role: employeeRole.value, phone: employeePhone.value.trim(), aso: employeeAso.value }); employeeForm.reset(); save(); };
-    allocationForm.onsubmit = e => { e.preventDefault(); data.allocations.push({ id: crypto.randomUUID(), date: allocDate.value, employeeId: allocEmployee.value, site: allocSite.value.trim(), task: allocTask.value.trim(), status: 'Pendente' }); allocationForm.reset(); allocDate.value = today; save(); };
-    checkForm.onsubmit = e => { e.preventDefault(); data.checkins.push({ id: crypto.randomUUID(), employeeId: checkEmployee.value, site: checkSite.value.trim(), type: checkType.value, description: checkDescription.value.trim(), blocker: checkBlocker.value.trim(), time: new Date().toISOString() }); checkForm.reset(); save(); };
-    [filterDate, filterSite, filterEmployee].forEach(el => el.addEventListener('input', renderAllocations));
-    allocDate.value = today; filterDate.value = today; render();
+    const today = new Date().toISOString().slice(0, 10), key = 'suryaSiengeLikeV2';
+    const plusDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+    const seed = { employees: [
+      { id: crypto.randomUUID(), name: 'Carlos Menezes', role: 'Eletricista', phone: '(11) 98888-1200', aso: plusDays(18) },
+      { id: crypto.randomUUID(), name: 'Marina Rocha', role: 'Encanador', phone: '(11) 97777-3400', aso: plusDays(95) },
+      { id: crypto.randomUUID(), name: 'João Batista', role: 'Ajudante', phone: '(11) 96666-5600', aso: plusDays(-4) },
+      { id: crypto.randomUUID(), name: 'Rafael Lima', role: 'Eletricista', phone: '(11) 95555-7800', aso: plusDays(42) }
+    ], allocations: [], points: [{ id: crypto.randomUUID(), employeeId: '', site: 'Obra Aurora - Torre A', type: 'Check-in', overtime: 1.5, notes: 'Passagem de cabos liberada. Aguardando chegada de disjuntores.', time: new Date().toISOString() }] };
+    seed.allocations = [
+      { id: crypto.randomUUID(), date: today, employeeId: seed.employees[0].id, site: 'Obra Aurora - Torre A', task: 'Infra elétrica do 8º pavimento', status: 'Em Andamento' },
+      { id: crypto.randomUUID(), date: today, employeeId: seed.employees[1].id, site: 'Hospital Norte', task: 'Revisão de prumadas hidráulicas', status: 'Pendente' },
+      { id: crypto.randomUUID(), date: today, employeeId: seed.employees[2].id, site: 'Centro Logístico Sigma', task: 'Apoio em passagem de cabos', status: 'Impedimento' }
+    ]; seed.points[0].employeeId = seed.employees[0].id;
+    let db = JSON.parse(localStorage.getItem(key)) || seed;
+    const $ = id => document.getElementById(id), fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('pt-BR');
+    const save = () => { localStorage.setItem(key, JSON.stringify(db)); render(); };
+    const empName = id => db.employees.find(e => e.id === id)?.name || 'Não encontrado';
+    function aso(e) { const days = Math.ceil((new Date(e.aso) - new Date(today)) / 86400000); return days < 0 ? ['Vencido/Bloqueado', 'bg-red-100 text-red-700', days] : days <= 30 ? ['Vencendo nos próximos 30 dias', 'bg-amber-100 text-amber-800', days] : ['Regular', 'bg-emerald-100 text-emerald-700', days]; }
+    function fillEmployees(id) { $(id).innerHTML = db.employees.map(e => `<option value="${e.id}">${e.name} • ${e.role}</option>`).join(''); }
+    function renderAsoCards() { const rows = db.employees.map(aso); const due = rows.filter(r => r[2] >= 0 && r[2] <= 30).length, expired = rows.filter(r => r[2] < 0).length; $('asoCards').innerHTML = [['ASOs regulares', db.employees.length - due - expired, 'text-emerald-600'], ['ASOs a vencer', due, 'text-amber-600'], ['ASOs vencidos/bloqueados', expired, 'text-red-600']].map(c => `<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card"><p class="text-sm font-bold text-slate-500">${c[0]}</p><p class="mt-2 text-3xl font-black ${c[2]}">${c[1]}</p></div>`).join(''); }
+    function renderEmployees() { $('employeeRows').innerHTML = db.employees.map(e => { const s = aso(e); return `<tr class="border-t"><td class="p-3 font-bold text-slate-900">${e.name}</td><td class="p-3">${e.role}</td><td class="p-3">${e.phone}</td><td class="p-3">${fmt(e.aso)}</td><td class="p-3"><span class="rounded-full px-3 py-1 text-xs font-bold ${s[1]}">${s[0]}</span></td></tr>`; }).join(''); }
+    function renderAllocations() { const fd = $('filterDate').value, fs = $('filterSite').value.toLowerCase(); $('allocationRows').innerHTML = db.allocations.filter(a => (!fd || a.date === fd) && (!fs || a.site.toLowerCase().includes(fs))).map(a => `<tr class="border-t"><td class="p-3">${fmt(a.date)}</td><td class="p-3 font-semibold">${empName(a.employeeId)}</td><td class="p-3">${a.site}</td><td class="p-3">${a.task}</td><td class="p-3"><select onchange="updateStatus('${a.id}', this.value)" class="rounded-lg border p-2 text-sm"><option ${a.status==='Pendente'?'selected':''}>Pendente</option><option ${a.status==='Em Andamento'?'selected':''}>Em Andamento</option><option ${a.status==='Concluído'?'selected':''}>Concluído</option><option ${a.status==='Impedimento'?'selected':''}>Impedimento</option></select></td></tr>`).join('') || '<tr><td colspan="5" class="p-6 text-center text-slate-500">Nenhuma alocação encontrada.</td></tr>'; }
+    function renderPoints() { $('pointHistory').innerHTML = db.points.slice().reverse().map(p => `<div class="rounded-xl border bg-slate-50 p-3"><div class="flex justify-between gap-2"><b>${empName(p.employeeId)} • ${p.type}</b><span class="text-xs text-slate-500">${new Date(p.time).toLocaleString('pt-BR')}</span></div><p class="text-sm"><b>Obra:</b> ${p.site} • <b>HE:</b> ${p.overtime}h</p><p class="text-sm text-slate-600">${p.notes}</p></div>`).join(''); }
+    function renderSupportScreens() { $('reportsModule').innerHTML = ['Produtividade por obra', 'ASO e documentação', 'Horas extras mensal'].map(t => `<article class="rounded-2xl border bg-white p-5 shadow-card"><i data-lucide="file-bar-chart" class="mb-4 text-surya-red"></i><h2 class="font-bold text-slate-900">${t}</h2><p class="mt-2 text-sm text-slate-500">Cartão de relatório executivo para vistorias, equipe e obras.</p></article>`).join(''); $('inspectionsModule').innerHTML = ['Vistoria elétrica pendente - Torre A', 'Vistoria hidráulica agendada - Hospital Norte'].map(t => `<article class="rounded-2xl border bg-white p-5 shadow-card"><h2 class="font-bold text-slate-900">${t}</h2><p class="mt-2 text-sm text-amber-700">Atenção: registrar evidências e liberar frente de serviço.</p></article>`).join(''); $('tasksModule').innerHTML = ['Pendente', 'Em andamento', 'Concluído', 'Impedimento'].map(col => `<div class="rounded-2xl border bg-white p-4 shadow-card"><h2 class="mb-3 font-bold text-slate-900">${col}</h2><div class="rounded-xl bg-slate-50 p-3 text-sm">Checklist de obra • ${col}</div></div>`).join(''); }
+    function render() { ['allocEmployee','pointEmployee'].forEach(fillEmployees); renderAsoCards(); renderEmployees(); renderAllocations(); renderPoints(); renderSupportScreens(); lucide.createIcons(); }
+    window.updateStatus = (id, status) => { db.allocations.find(a => a.id === id).status = status; save(); };
+    document.querySelectorAll('.nav-btn,[data-module="team"]').forEach(b => b.onclick = () => { const module = b.dataset.module || 'team'; document.querySelectorAll('.module').forEach(m => m.classList.add('hidden')); $(`${module}Module`).classList.remove('hidden'); $('openEmployeeModal').classList.toggle('hidden', module !== 'team'); $('moduleTitle').textContent = { team: 'Equipe Surya', reports: 'Relatórios Vistorias', inspections: 'Vistorias', tasks: 'Tarefas' }[module]; });
+    document.querySelectorAll('.team-tab').forEach(btn => btn.onclick = () => { document.querySelectorAll('.team-tab').forEach(b => b.className = 'team-tab rounded-xl px-4 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100'); btn.className = 'team-tab rounded-xl bg-surya-red px-4 py-2 text-sm font-bold text-white'; document.querySelectorAll('.team-panel').forEach(p => p.classList.add('hidden')); $(`${btn.dataset.tab}Tab`).classList.remove('hidden'); });
+    $('openEmployeeModal').onclick = () => { $('employeeModal').classList.remove('hidden'); $('employeeModal').classList.add('flex'); };
+    $('closeEmployeeModal').onclick = () => { $('employeeModal').classList.add('hidden'); $('employeeModal').classList.remove('flex'); };
+    $('employeeForm').onsubmit = e => { e.preventDefault(); db.employees.push({ id: crypto.randomUUID(), name: $('employeeName').value.trim(), role: $('employeeRole').value, phone: $('employeePhone').value.trim(), aso: $('employeeAso').value }); e.target.reset(); $('closeEmployeeModal').click(); save(); };
+    $('allocationForm').onsubmit = e => { e.preventDefault(); db.allocations.push({ id: crypto.randomUUID(), date: $('allocDate').value, employeeId: $('allocEmployee').value, site: $('allocSite').value.trim(), task: $('allocTask').value.trim(), status: 'Pendente' }); e.target.reset(); $('allocDate').value = today; save(); };
+    $('pointForm').onsubmit = e => { e.preventDefault(); db.points.push({ id: crypto.randomUUID(), employeeId: $('pointEmployee').value, site: $('pointSite').value.trim(), type: $('pointType').value, overtime: Number($('pointOvertime').value || 0), notes: $('pointNotes').value.trim(), time: new Date().toISOString() }); e.target.reset(); save(); };
+    ['filterDate','filterSite'].forEach(id => $(id).addEventListener('input', renderAllocations)); $('allocDate').value = today; $('filterDate').value = today; $('openEmployeeModal').classList.remove('hidden'); render();
   </script>
 </body>
 </html>
